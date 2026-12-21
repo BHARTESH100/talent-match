@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>TakeJob — Find work that fits</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23172a52'/%3E%3Cpath d='M9 7h8v18H9z' fill='%23fff'/%3E%3Cpath d='M17 12h7v13h-7z' fill='%2366c9c5'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TakeJob home">
+        <span class="brand-mark"><span></span><span></span></span>
+        <span>TakeJob</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="active" href="#discover">Discover</a>
+        <a href="#companies">Companies</a>
+        <a href="#insights">Salary insights</a>
+        <a href="#saved">Saved <span class="nav-count" id="savedCount">0</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        </button>
+        <button class="avatar-button" aria-label="Open profile">AK</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="discover">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> 2,840 new opportunities this week</p>
+          <h1>Find work that <em>fits.</em></h1>
+          <p class="hero-subtitle">Search roles based on your skills, goals, and the life you want to build.</p>
+        </div>
+
+        <div class="search-panel">
+          <label class="search-field" for="jobSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <span>
+              <small>Role or skill</small>
+              <input id="jobSearch" type="search" placeholder="Product designer" autocomplete="off" />
+            </span>
+          </label>
+          <span class="search-divider"></span>
+          <label class="search-field location-field" for="locationSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>
+              <small>Location</small>
+              <input id="locationSearch" type="search" placeholder="Anywhere" autocomplete="off" />
+            </span>
+          </label>
+          <button class="search-button" id="searchButton" aria-label="Search jobs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <span>Search</span>
+          </button>
+        </div>
+
+        <div class="category-row" aria-label="Popular categories">
+          <button class="category-chip active" data-category="All">All roles</button>
+          <button class="category-chip" data-category="Design">Design</button>
+          <button class="category-chip" data-category="Engineering">Engineering</button>
+          <button class="category-chip" data-category="Marketing">Marketing</button>
+          <button class="category-chip" data-category="Product">Product</button>
+          <button class="category-chip" data-category="Data">Data</button>
+        </div>
+      </section>
+
+      <section class="content-grid" id="insights">
+        <div class="jobs-column">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Curated for you</p>
+              <h2>Top matches <span id="jobCount">6</span></h2>
+            </div>
+            <div class="heading-controls">
+              <label class="switch-label">
+                <input type="checkbox" id="remoteToggle" />
+                <span class="switch"></span>
+                Remote only
+              </label>
+              <label class="sort-control">
+                <span>Sort:</span>
+                <select id="sortSelect" aria-label="Sort jobs">
+                  <option value="match">Best match</option>
+                  <option value="salary">Highest salary</option>
+                  <option value="newest">Newest</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="job-list" id="jobList"></div>
+          <button class="load-more" id="loadMore">Explore more opportunities</button>
+        </div>
+
+        <aside class="insights-column">
+          <article class="profile-card">
+            <div class="profile-card-head">
+              <div>
+                <p class="section-kicker">Your job DNA</p>
+                <h3>Strongest profile</h3>
+              </div>
+              <span class="live-pill"><i></i> Live</span>
+            </div>
+            <div class="match-overview">
+              <div class="score-ring" style="--score: 92">
+                <div><strong>92</strong><small>%</small></div>
+              </div>
+              <div>
+                <strong>Excellent fit</strong>
+                <p>for product & design roles</p>
+              </div>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-row"><span>Strategy</span><div><i style="width:94%"></i></div><b>94</b></div>
+              <div class="skill-row"><span>UI craft</span><div><i style="width:89%"></i></div><b>89</b></div>
+              <div class="skill-row"><span>Research</span><div><i style="width:78%"></i></div><b>78</b></div>
+            </div>
+          </article>
+
+          <article class="pulse-card" id="companies">
+            <div class="profile-card-head">
+              <div>
+                <p class="section-kicker">This week</p>
+                <h3>Market pulse</h3>
+              </div>
+              <button class="text-button" id="refreshPulse">Refresh</button>
+            </div>
+            <div class="pulse-stat">
+              <div class="pulse-icon">↗</div>
+              <div><strong>+18%</strong><span>Design hiring</span></div>
+              <small>vs. last week</small>
+            </div>
+            <div class="salary-range">
+              <div><span>Market salary range</span><strong>$118k–$156k</strong></div>
+              <div class="range-track"><i></i><b></b></div>
+              <div class="range-labels"><span>$80k</span><span>$180k+</span></div>
+            </div>
+          </article>
+
+          <article class="saved-card" id="saved">
+            <div class="saved-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
+            </div>
+            <div>
+              <strong>Your shortlist</strong>
+              <p><span id="savedSummary">0 roles</span> ready to review</p>
+            </div>
+            <button id="viewSaved">View</button>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="jobModal" aria-hidden="true">
+      <article class="job-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+        <div id="modalContent"></div>
+      </article>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
